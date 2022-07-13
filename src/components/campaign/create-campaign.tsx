@@ -7,19 +7,22 @@ interface IModal {
 
 const CreateCampaign: React.FC<IModal> = ({ onClose = () => {}}) => {
     const [campaignName, setCampaignName] = useState('');
-    // const [campaignId, setCampaignId] = useState('');
     const [error, setError] = useState({ message: '' });
     const [selectedFile, setSelectedFile] = useState<any>({ name: null });
 
     const handle = async () => {
-        console.log('file: ');
-        
-        console.log(selectedFile)
-        postCampaign({ campaignName, file: selectedFile, token: localStorage.getItem('token') || 'invalid_token' })
-            .then((response) => {
-                console.log(response)
-            })
-            .catch((err) => console.log(err))
+        if (!campaignName) {
+            setError({ message: 'O nome da campanha é necessário' }) 
+        }
+        else {
+            postCampaign({ campaignName, file: selectedFile, token: localStorage.getItem('token') || 'invalid_token' })
+                .then((response) => {
+                    onClose({})
+                })
+                .catch((err) => {
+                    setError({ message: 'Aconteceu algum erro, tente mais tarde' })
+                })
+        }
     }
 
     return (

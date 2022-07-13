@@ -7,11 +7,18 @@ import { Campaign } from "../protocols/protocols";
 import DashboardDetails from '../components/DashboardDetails';
 import Navbar from "../components/navbar/navbar";
 import CreateCampaign from "../components/campaign/create-campaign";
+import GenericModal from "../components/campaign/generic-modal";
+import LaunchCampaign from "../components/campaign/launch-campaign";
+import launchCampaign from "../components/services/launch-campaign";
+import deleteCampaign from "../components/services/delete-campaign";
+import DeleteCampaign from "../components/campaign/delete-campaign";
 
 const DashPage: React.FC = () => {
     const [campaigns, setCampaigns] = useState<Campaign[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isModalCampaignVisible, setIsModalCampaignVisible] = useState(false);
+    const [isModalLaunchVisible, setIsModalLaunchVisible] = useState(false);
+    const [isModalDeleteVisible, setIsModalDeleteVisible] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -31,14 +38,16 @@ const DashPage: React.FC = () => {
             navigate("/login");
         }
         });
-    }, [])
+    }, [isModalCampaignVisible])
 
     return (
         <DashboardDetails>
             <Navbar />
             <section>
                 <button type="button" onClick={ () => setIsModalCampaignVisible(true) }>CRIAR CAMPANHA</button>
-                {isModalCampaignVisible && <CreateCampaign onClose={ () => setIsModalCampaignVisible(false) }/> }
+                {isModalCampaignVisible && <CreateCampaign onClose={() => setIsModalCampaignVisible(false)} />}
+                {isModalLaunchVisible && <GenericModal onClose={() => setIsModalLaunchVisible(false)} handle={() => launchCampaign(localStorage.getItem('token'))}><LaunchCampaign /></GenericModal>}
+                {isModalDeleteVisible && <GenericModal onClose={ () => setIsModalDeleteVisible(false) } handle={ () => deleteCampaign(localStorage.getItem('token')) }><DeleteCampaign /></GenericModal>}
                 <table id="campaign-table">
                     <thead>
                         <tr className="thead">
@@ -47,7 +56,7 @@ const DashPage: React.FC = () => {
                             <th><span>AÇÕES</span></th>
                         </tr>
                     </thead>
-                    {isLoading ? <TableElements campaigns={campaigns} /> : <tbody><tr><td><span>...loading</span></td></tr></tbody>}
+                    {isLoading ? <TableElements campaigns={campaigns} handle={() => { setIsModalLaunchVisible(true) }} deleted={() => { setIsModalDeleteVisible(true) }} /> : <tbody><tr><td><span>...loading</span></td></tr></tbody>}
                 </table>
                 <ul></ul> {/* lista de paginas */}
             </section>

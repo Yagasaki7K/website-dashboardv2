@@ -1,6 +1,19 @@
 import { Campaign } from "../../protocols/protocols";
 
-const TableRow: React.FC<{ campaign: Campaign }> = ({ campaign }) => {
+type IHandle = {
+    (props: any): any
+}
+
+const TableRow: React.FC<{ campaign: Campaign, handle: IHandle, deleted: IHandle }> = ({ campaign, handle, deleted }) => {
+    const saveIdInLocalstorageLaunch = () => {
+        handle({})
+        localStorage.setItem('campaignId', campaign._id)
+    }
+
+    const saveIdInLocalstorageDelete = () => {
+        deleted({})
+        localStorage.setItem('campaignId', campaign._id)
+    }
     return (
         <tr>
             <td className="title">{campaign.name}</td>
@@ -29,13 +42,13 @@ const TableRow: React.FC<{ campaign: Campaign }> = ({ campaign }) => {
                         </a>
                     </li>
                     <li>
-                        <a href="link para disparar campanha">
+                        <a onClick={ saveIdInLocalstorageLaunch }>
                             <span>disparar campanha</span><br/>
                             <i className="uil uil-plane-departure"></i>
                         </a>
                     </li>
                     <li>
-                        <a href="link para apagar campanha">
+                        <a onClick={ saveIdInLocalstorageDelete }>
                             <span>deletar campanha</span><br/>
                             <i className="uil uil-trash-alt"></i>
                         </a>

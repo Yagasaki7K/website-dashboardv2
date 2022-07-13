@@ -272,6 +272,7 @@ const DashboardDetails = styled.div`
                                 justify-content: center;
                                 text-align: center;
                                 text-transform: uppercase;
+                                cursor: pointer;
 
                                 @media (max-width: 1366px) {
                                     width: 50px;
