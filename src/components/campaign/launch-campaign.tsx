@@ -4,19 +4,12 @@ const LaunchCampaign: React.FC = () => {
     }
 
     return (
+        <label htmlFor="template-input">
+            <input id="template-input" type="text" className="idTemplate" placeholder="Id do template" onChange={ ({ target }) => handle(target.value)}/>
         <div>
-            <div>
-                <h3>Disparar campanha</h3>
-            </div>
-            <div>
-                <label htmlFor="template-input">
-                    <input id="template-input"type="text" placeholder="Id do template" onChange={ ({ target }) => handle(target.value)}/>
-                </label>
-            </div>
-            <div>
-                <span>Tem certeza que deseja disparar a campanha?</span>
-            </div>
+            <span style={{marginLeft: '3rem'}}>Deseja disparar a campanha?</span>
         </div>
+        </label>
     )
 }
 

@@ -16,7 +16,7 @@ const colors = {
     'darkgrey': '#404040',
     'lightgrey': '#d3d3d3',
     'darkblue': '#000080',
-    'darkgreen': '#006400',
+    'darkgreen': '#009160',
     'darkred': '#8b0000',
     'darkyellow': '#ffff00',
     'darkorange': '#ffa500',

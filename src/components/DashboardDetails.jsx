@@ -69,62 +69,88 @@ const DashboardDetails = styled.div`
     }
 
     section {
-        .addCampaign {
-            border: 1px solid ${colors.bluecian};
-            border-radius: 15px;
-            width: 25rem;
-            margin-top: -1rem;
-            margin-left: 52rem;
+        .modalBackground {
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(200, 200, 200);
+            position: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-            @media (max-width: 1366px) {
-                margin-left: 32rem;
-            }
-
-            @media (max-width: 1024px) {
-                margin-left: 20rem;
-            }
-
-            .headerCampaign {
-                margin-left: 1rem;
-                margin-top: 1rem;
-
-                p {
-                    font-size: 1.5rem;
-                    color: ${colors.bluecian};
-                    margin-left: 3rem;
-                    margin-bottom: -3rem;
-                }
-
-                button {
-                    margin-left: 21rem;
-                }
-            }
-
-            .bodyCampaign {
+            .modalContainer {
+                margin-top: -12rem;
+                width: 400px;
+                height: 210px;
+                border-radius: 12px;
+                background-color: white;
+                box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
                 display: flex;
-                margin-left: 2rem;
-                margin-top: 1rem;
-                width: 40rem;
+                flex-direction: column;
+                padding: 25px;
+            }
 
-                .saveCampaign {
-                    margin-top: 2rem;
-                    margin-bottom: 1rem;
-                    margin-left: -12rem;
-                    margin-right: 0;
-                    background: ${colors.darkgreen};
+            .addCampaign {
+                border: 1px solid ${colors.bluecian};
+                border-radius: 15px;
+                width: 25rem;
+                margin-top: 0rem;
+                margin-left: 1rem;
 
-                    :hover {
-                        color: ${colors.whitelight}
+                @media (max-width: 1366px) {
+                    margin-left: 32rem;
+                }
+
+                @media (max-width: 1024px) {
+                    margin-left: 20rem;
+                }
+
+                .headerCampaign {
+                    margin-left: 1rem;
+                    margin-top: 1rem;
+
+                    p {
+                        font-size: 1.5rem;
+                        color: ${colors.bluecian};
+                        margin-left: 3rem;
+                        margin-bottom: -3rem;
+                    }
+
+                    button {
+                        margin-left: 21rem;
                     }
                 }
 
-                .cancelCampaign {
-                    margin-left: 10rem;
-                    background: ${colors.grey};
+                .bodyCampaign {
+                    display: flex;
+                    margin-left: 2rem;
+                    margin-top: 1rem;
+                    width: 40rem;
 
-                    :hover {
-                        color: ${colors.whitelight}
+                    .saveCampaign {
+                        margin-top: 2rem;
+                        margin-bottom: 1rem;
+                        margin-left: -12rem;
+                        margin-right: 0;
+                        background: ${colors.darkgreen};
+
+                        :hover {
+                            color: ${colors.whitelight}
+                        }
                     }
+
+                    .cancelCampaign {
+                        margin-left: 10rem;
+                        background: ${colors.grey};
+
+                        :hover {
+                            color: ${colors.whitelight}
+                        }
+                    }
+                }
+
+                .idTemplate {
+                    margin-left: 5rem;
                 }
             }
         }

@@ -44,10 +44,11 @@ const DashPage: React.FC = () => {
         <DashboardDetails>
             <Navbar />
             <section>
-                <button type="button" onClick={ () => setIsModalCampaignVisible(true) }>CRIAR CAMPANHA</button>
                 {isModalCampaignVisible && <CreateCampaign onClose={() => setIsModalCampaignVisible(false)} />}
                 {isModalLaunchVisible && <GenericModal onClose={() => setIsModalLaunchVisible(false)} handle={() => launchCampaign(localStorage.getItem('token'))}><LaunchCampaign /></GenericModal>}
                 {isModalDeleteVisible && <GenericModal onClose={ () => setIsModalDeleteVisible(false) } handle={ () => deleteCampaign(localStorage.getItem('token')) }><DeleteCampaign /></GenericModal>}
+                <button type="button" onClick={ () => setIsModalCampaignVisible(true) }>CRIAR CAMPANHA</button>
+                
                 <table id="campaign-table">
                     <thead>
                         <tr className="thead">
