@@ -3,7 +3,7 @@ export type Opportunity = {
   phone: string;
   _id: string;
   status_message: string;
-  timestampUpdate: string;
+  timestamp: string;
   hasInterest: boolean;
   needHelp: boolean;
   search?: string;

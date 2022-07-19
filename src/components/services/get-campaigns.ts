@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Campaign } from '../../protocols/protocols';
 
-const apiUrl = 'http://5.161.119.190:2040/campaign/all';
+const apiUrl = 'https://eslaser.2be.chat/campaign/all';
 
 const mocks = { data: [
 	{
@@ -107,7 +107,7 @@ const mocks = { data: [
 
 const getCampaigns = async (token: string): Promise<Campaign[]> => {
   const response = await axios.get(apiUrl, { headers: { "Authorization": `Bearer ${token}`, "Content-Type": "multipart/form-data" }})
-  // const response = mocks
+//   const response = mocks
   return response.data;
 }
 

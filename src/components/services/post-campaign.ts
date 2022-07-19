@@ -6,7 +6,7 @@ type ICampaign = {
     token: string;
 }
 
-const apiUrl = 'http://5.161.119.190:2040/campaign/createCampaign-xls';
+const apiUrl = 'https://eslaser.2be.chat/campaign/createCampaign-xls';
 
 const postCampaign = async ({ campaignName, file, token }: ICampaign) => {
     const formData = new FormData();

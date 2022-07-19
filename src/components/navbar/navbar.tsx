@@ -6,11 +6,11 @@ const Navbar: React.FC = () => {
     return (
         <header>
             <div className="logotipo">
-                <a href="link da home"><img src={logotipo} alt="Logotipo" width={90} height={80} /></a>
+                <a href="/"><img src={logotipo} alt="Logotipo" width={90} height={80} /></a>
                 <div className="campaigns">
                     <ul>
                         <li><a href="/">Campanhas</a></li>
-                        <li><a href="/users">Usuários</a></li>
+                        <li><a href="/">Usuários</a></li>
                     </ul>
                 </div>
             </div>
@@ -18,7 +18,7 @@ const Navbar: React.FC = () => {
                 <a>
                     <img src="https://github.com/Yagasaki7K.png" alt="" />
                 </a>
-                    <LogoutButton />
+                <LogoutButton />
             </div>
         </header>
     )

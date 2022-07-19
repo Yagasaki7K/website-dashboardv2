@@ -98,11 +98,11 @@ const DashboardDetails = styled.div`
                 margin-left: 1rem;
 
                 @media (max-width: 1366px) {
-                    margin-left: 32rem;
+                    margin-left: 0rem;
                 }
 
                 @media (max-width: 1024px) {
-                    margin-left: 20rem;
+                    margin-left: 0rem;
                 }
 
                 .headerCampaign {

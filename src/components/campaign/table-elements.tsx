@@ -5,11 +5,11 @@ type IHandle = {
     (props: any): any
 }
 
-const TableElements: React.FC<{ campaigns: Campaign[], handle: IHandle, deleted: IHandle }> = ({ campaigns, deleted, handle,  }) => {
+const TableElements: React.FC<{ campaigns: Campaign[], handle: IHandle, deleted: IHandle }> = ({ campaigns, deleted, handle, }) => {
   const makeTableRow = () => {
     return (
       <tbody>
-            {campaigns.map((element) => <TableRow campaign={element} key={element._id} handle={handle} deleted={deleted} />)}
+            {campaigns.map((element) => <TableRow campaign={element} key={element._id} handle={handle} deleted={deleted}/>)}
       </tbody>
     )
   }

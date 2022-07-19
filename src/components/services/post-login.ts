@@ -13,10 +13,12 @@ type ILoginUser = {
   password: string;
 }
 
-const apiUrl = 'http://5.161.119.190:2040/users/login';
+const apiUrl = 'https://eslaser.2be.chat/users/login';
 
 const postLogin = async ({ email, password }: ILoginUser): Promise<IToken> => {
   const response = await axios.post(apiUrl, { email, password })
+
+    // const response = { data: { token: 'token', user: { name: 'adjksf', email: "email@mail.com" }}}
 
   return response.data;
 }
