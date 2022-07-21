@@ -36,7 +36,7 @@ const CreateCampaign: React.FC<IModal> = ({ onClose = () => { } }) => {
                     <div className="bodyCampaign">
                         <form encType="multipart/form-data" method="post">
                             {error.message && <span>{error.message}</span>}
-                            <input name="campaign-name" type="text" placeholder="Nome da Campanha" onChange={({ target }) => { setCampaignName(target.value) }} />
+                            <input name="campaign-name" type="text" placeholder="Nome da Campanha" className="createCampaign" onChange={({ target }) => { setCampaignName(target.value) }} />
                             <input accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" type="file" onChange={({ target }) => {
                                 if (target && target.files) setSelectedFile(target.files[0])
                             }} />

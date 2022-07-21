@@ -81,7 +81,7 @@ const DashboardDetails = styled.div`
             .modalContainer {
                 margin-top: -12rem;
                 width: 400px;
-                height: 210px;
+                height: 220px;
                 border-radius: 12px;
                 background-color: white;
                 box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
@@ -92,7 +92,7 @@ const DashboardDetails = styled.div`
 
             .addCampaign {
                 border: 1px solid ${colors.bluecian};
-                border-radius: 50px;
+                border-radius: 20px;
                 width: 25rem;
                 margin-top: 0rem;
                 margin-left: 1rem;
@@ -127,6 +127,10 @@ const DashboardDetails = styled.div`
                     margin-left: 2rem;
                     margin-top: 1rem;
                     width: 40rem;
+
+                    .createCampaign {
+                        margin-left: 30px;
+                    }
 
                     input[type='file'] {
                         color: transparent;
@@ -195,6 +199,7 @@ const DashboardDetails = styled.div`
 
         table {
             margin-top: 1rem;
+            margin-left: 1rem;
 
             @media (max-width: 1366px) {
                 margin-left: 1rem;
