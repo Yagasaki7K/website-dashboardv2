@@ -92,7 +92,7 @@ const DashboardDetails = styled.div`
 
             .addCampaign {
                 border: 1px solid ${colors.bluecian};
-                border-radius: 15px;
+                border-radius: 50px;
                 width: 25rem;
                 margin-top: 0rem;
                 margin-left: 1rem;
@@ -104,6 +104,7 @@ const DashboardDetails = styled.div`
                 @media (max-width: 1024px) {
                     margin-left: 0rem;
                 }
+
 
                 .headerCampaign {
                     margin-left: 1rem;
@@ -126,6 +127,10 @@ const DashboardDetails = styled.div`
                     margin-left: 2rem;
                     margin-top: 1rem;
                     width: 40rem;
+
+                    input[type='file'] {
+                        color: transparent;
+                    }
 
                     .saveCampaign {
                         margin-top: 2rem;
@@ -164,6 +169,10 @@ const DashboardDetails = styled.div`
             margin-top: 10px;
             margin-left: 1650px;
 
+            @media (max-width: 1440px) {
+                margin-left: 1200px;
+            }
+
             @media (max-width: 1366px) {
                 margin-left: 1090px;
             }
@@ -191,6 +200,10 @@ const DashboardDetails = styled.div`
                 margin-left: 1rem;
             }
 
+            @media (max-width: 1440px) {
+                margin-left: 1rem;
+            }
+
             .thead {
                 background: ${colors.bluecian};
                 color: ${colors.whitelight};
@@ -199,7 +212,11 @@ const DashboardDetails = styled.div`
                     padding: 10px;
 
                     span {
-                        padding: 0 8rem;
+                        padding: 0 10rem;
+
+                        @media (max-width: 1440px) {
+                            padding: 0 0;
+                        }
 
                         @media (max-width: 1366px) {
                             padding: 0 0;
@@ -207,7 +224,7 @@ const DashboardDetails = styled.div`
                     }
 
                     .campaign {
-                        padding: 0 30rem;
+                        padding: 0 10rem;
 
                         @media (max-width: 1366px) {
                             padding: 0 10rem;
@@ -232,6 +249,10 @@ const DashboardDetails = styled.div`
                         display: flex;
                         margin-left: 25px;
 
+                        @media (max-width: 1440px) {
+                            margin-left: -20px;
+                        }
+
                         @media (max-width: 1366px) {
                             margin-left: -20px;
                         }
@@ -244,6 +265,13 @@ const DashboardDetails = styled.div`
                         li {
                             list-style: none;
                             width: 125px;
+
+
+                            @media (max-width: 1440px) {
+                                width: 110px;
+                                padding: 10px;
+                                font-size: 0.8rem;
+                            }
 
                             @media (max-width: 1366px) {
                                 width: 100px;
@@ -258,7 +286,7 @@ const DashboardDetails = styled.div`
                                 font-size: 0.6rem;
                             }
 
-                            margin-right: 10px;
+                            margin-right: 8px;
                             text-transform: uppercase;
                             justify-content: center;
                             border-radius: 5px;
@@ -299,6 +327,11 @@ const DashboardDetails = styled.div`
                                 text-align: center;
                                 text-transform: uppercase;
                                 cursor: pointer;
+
+                                @media (max-width: 1440px) {
+                                    width: 60px;
+                                    font-size: 0.6rem;
+                                }
 
                                 @media (max-width: 1366px) {
                                     width: 50px;
